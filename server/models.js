@@ -1,0 +1,14 @@
+import mongoose from 'mongoose';
+const S = { type: String, trim: true, maxlength: 5000 }, R = { ...S, required: true };
+const email = { ...R, lowercase: true, match: [/^\S+@\S+\.\S+$/, 'Invalid email'] };
+const model = (n, f) => mongoose.model(n, new mongoose.Schema(f, { timestamps: true }));
+const status = { type: String, enum: ['new', 'in-progress', 'closed'], default: 'new' };
+const account = { name: R, email: { ...email, unique: true }, password: { type: String, required: true } };
+export const User = model('User', account);
+export const Admin = model('Admin', { ...account, role: { type: String, default: 'admin' } });
+export const Contact = model('Contact', { name: R, email, message: R, status });
+export const Inquiry = model('Inquiry', { name: R, email, service: R, budget: S, message: R, status, user: mongoose.Schema.Types.ObjectId });
+export const Blog = model('Blog', { title: R, category: S, content: R });
+export const Project = model('Project', { title: R, category: S, description: R });
+export const Testimonial = model('Testimonial', { name: R, company: S, message: R });
+export const Career = model('Career', { kind: { type: String, enum: ['job', 'application'], default: 'job' }, title: R, description: S, name: S, email: S, resumeUrl: S, status });
