@@ -24,7 +24,7 @@ function App() {
       <Route path="/admin/inquiries" element={<Guard role="admin"><Inquiries /></Guard>} />
       <Route path="*" element={<Navigate to="/" />} /></Routes></main>
     <footer>{links('/industries:Industries,/case-studies:Case studies,/projects:Projects,/team:Team,/testimonials:Testimonials,/faq:FAQ,/register:Register')}
-      <p><a href="https://www.linkedin.com">LinkedIn</a> <a href="https://github.com">GitHub</a></p><p>© 2026 Sernite Technology Services</p></footer>
+      <p><a href="https://www.linkedin.com">LinkedIn</a> <a href="https://github.com/divyabharti-7">GitHub</a></p><p>© 2026 Sernite Technology Services</p></footer>
   </>;
 }
 createRoot(document.getElementById('root')).render(<BrowserRouter><App /></BrowserRouter>);
